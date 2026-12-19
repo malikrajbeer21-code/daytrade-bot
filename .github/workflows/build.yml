@@ -1,0 +1,23 @@
+name: Build DayTrade Bot
+
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build bot
+        run: dotnet build DayTradeFamousAgents.csproj --configuration Release
+      - name: Upload algo file
+        uses: actions/upload-artifact@v4
+        with:
+          name: DayTradeFamousAgents-algo
+          path: "**/*.algo"
+          if-no-files-found: error
